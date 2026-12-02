@@ -1,0 +1,293 @@
+---
+import { faqGroups } from '../content/faq';
+
+interface Props {
+  id?: string;
+  title?: string;
+  subtitle?: string;
+  defaultOpen?: boolean;
+  showControls?: boolean;
+}
+
+const {
+  id = 'faq',
+  title = 'Frequently Asked Questions',
+  subtitle = 'ICF Level 1 ACC Coaching Programme',
+  defaultOpen = true,
+  showControls = true
+} = Astro.props;
+---
+
+<section
+  id={id}
+  data-faq-root
+  aria-labelledby={`${id}-heading`}
+  class="scroll-mt-24 bg-surface-base py-16 md:py-24"
+>
+  <div class="mx-auto max-w-4xl px-6">
+
+    <!-- Section heading -->
+    <div class="mb-10 text-center">
+
+      <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-brand-accent-dark">
+        Programme Information
+      </p>
+
+      <h2
+        id={`${id}-heading`}
+        class="font-serif text-3xl font-bold text-brand-primary sm:text-4xl"
+      >
+        {title}
+      </h2>
+
+      <p class="mt-4 text-base text-text-primary">
+        {subtitle}
+      </p>
+
+    </div>
+
+    <!-- Accordion controls -->
+    {showControls && (
+      <div
+        data-faq-controls
+        hidden
+        class="mb-6"
+      >
+        <div class="flex flex-wrap justify-end gap-2">
+
+          <button
+            type="button"
+            data-faq-expand
+            class="rounded-full border border-brand-primary px-4 py-2 text-xs font-semibold text-brand-primary transition-colors hover:bg-surface-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+          >
+            Expand all
+          </button>
+
+          <button
+            type="button"
+            data-faq-collapse
+            class="rounded-full border border-brand-primary px-4 py-2 text-xs font-semibold text-brand-primary transition-colors hover:bg-surface-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+          >
+            Collapse all
+          </button>
+
+        </div>
+      </div>
+    )}
+
+    <!-- FAQ categories -->
+    <div class="space-y-10">
+
+      {faqGroups.map((group, groupIndex) => (
+        <div
+          aria-labelledby={`${id}-${group.id}-heading`}
+        >
+
+          <h3
+            id={`${id}-${group.id}-heading`}
+            class="mb-4 font-serif text-xl font-bold text-brand-primary"
+          >
+            {group.title}
+          </h3>
+
+          <div class="space-y-3">
+
+            {group.items.map((item, itemIndex) => (
+              <details
+                id={`${id}-${item.id}`}
+                data-faq-item
+                open={defaultOpen && groupIndex === 0 && itemIndex === 0}
+                class="faq-item group rounded-xl border border-surface-border bg-surface-card transition-colors open:bg-surface-secondary"
+              >
+
+                <summary
+                  class="faq-summary flex cursor-pointer items-center justify-between gap-4 rounded-xl px-5 py-5 text-left font-semibold leading-relaxed text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary sm:px-6"
+                >
+
+                  <span>{item.question}</span>
+
+                  <span
+                    aria-hidden="true"
+                    class="relative flex h-6 w-6 shrink-0 items-center justify-center text-brand-accent-dark"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      class="h-5 w-5"
+                    >
+                      <path d="M5 12h14" />
+                      <path
+                        d="M12 5v14"
+                        class="group-open:hidden"
+                      />
+                    </svg>
+                  </span>
+
+                </summary>
+
+                <!-- Answer content -->
+                <div class="px-5 pb-6 sm:px-6">
+
+                  <div class="space-y-4 border-t border-surface-border pt-4 text-sm leading-relaxed text-text-primary sm:text-base">
+
+                    {item.answer.map((block) => (
+
+                      block.type === 'paragraph' ? (
+
+                        <p>{block.text}</p>
+
+                      ) : block.type === 'list' ? (
+
+                        <ul class="list-disc space-y-2 pl-5 marker:text-brand-primary">
+                          {block.items.map((entry) => (
+                            <li>{entry}</li>
+                          ))}
+                        </ul>
+
+                      ) : block.type === 'table' ? (
+
+                        <div
+                          class="overflow-x-auto rounded-lg border border-surface-border bg-surface-card"
+                        >
+                          <table class="w-full border-collapse text-left text-sm">
+
+                            <caption class="sr-only">
+                              Programme instalment payment schedule
+                            </caption>
+
+                            <thead class="bg-brand-primary text-text-on-primary">
+                              <tr>
+                                {block.headers.map((header, columnIndex) => (
+                                  <th
+                                    scope="col"
+                                    class:list={[
+                                      'px-4 py-3 font-semibold',
+                                      columnIndex > 0 && 'text-right'
+                                    ]}
+                                  >
+                                    {header}
+                                  </th>
+                                ))}
+                              </tr>
+                            </thead>
+
+                            <tbody>
+                              {block.rows.map((row, rowIndex) => (
+                                <tr
+                                  class:list={[
+                                    'border-t border-surface-border',
+                                    rowIndex === block.rows.length - 1
+                                      ? 'bg-surface-secondary font-bold text-brand-primary'
+                                      : 'text-text-primary'
+                                  ]}
+                                >
+                                  {row.map((cell, columnIndex) => (
+                                    columnIndex === 0 ? (
+                                      <th
+                                        scope="row"
+                                        class="px-4 py-3 text-left font-medium"
+                                      >
+                                        {cell}
+                                      </th>
+                                    ) : (
+                                      <td class="whitespace-nowrap px-4 py-3 text-right">
+                                        {cell}
+                                      </td>
+                                    )
+                                  ))}
+                                </tr>
+                              ))}
+                            </tbody>
+
+                          </table>
+                        </div>
+
+                      ) : null
+
+                    ))}
+
+                  </div>
+
+                </div>
+
+              </details>
+            ))}
+
+          </div>
+
+        </div>
+      ))}
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .faq-summary {
+    list-style: none;
+  }
+
+  .faq-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-summary::marker {
+    content: '';
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-item {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-faq-root]')
+    .forEach((root) => {
+
+      if (root.dataset.faqInitialized === 'true') {
+        return;
+      }
+
+      root.dataset.faqInitialized = 'true';
+
+      const controls = root.querySelector<HTMLElement>(
+        '[data-faq-controls]'
+      );
+
+      const items = root.querySelectorAll<HTMLDetailsElement>(
+        '[data-faq-item]'
+      );
+
+      const expandButton = root.querySelector<HTMLButtonElement>(
+        '[data-faq-expand]'
+      );
+
+      const collapseButton = root.querySelector<HTMLButtonElement>(
+        '[data-faq-collapse]'
+      );
+
+      expandButton?.addEventListener('click', () => {
+        items.forEach((item) => {
+          item.open = true;
+        });
+      });
+
+      collapseButton?.addEventListener('click', () => {
+        items.forEach((item) => {
+          item.open = false;
+        });
+      });
+
+      if (controls && expandButton && collapseButton) {
+        controls.hidden = false;
+      }
+
+    });
+</script>

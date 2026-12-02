@@ -13,7 +13,7 @@ const {
 ---
 
 <!doctype html>
-<html lang="en-GB" class="scroll-smooth">
+<html lang="en-GB" class="motion-safe:scroll-smooth motion-reduce:scroll-auto">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -50,7 +50,7 @@ const {
             {/* <a href="/coaching-and-supervision" class="hover:text-navy-900 transition">Supervision</a> */}
             {/* <a href="/icf-level-1-or-portfolio-path" class="hover:text-navy-900 transition">Accreditation</a> */}
             
-            <a href="/faq" class="hover:text-navy-900 transition">FAQ</a>
+            <a href="/#faq" class="hover:text-navy-900 transition">FAQ</a>
           </nav>
 
           <!-- Divider & CTA Button -->
@@ -68,7 +68,7 @@ const {
             id="mobile-menu-btn" 
             type="button" 
             aria-label="Toggle navigation menu"
-            class="p-2 text-navy-900 hover:text-navy-800 focus:outline-none"
+            class="p-2 rounded-md text-navy-900 hover:text-navy-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900"
           >
             <svg id="hamburger-icon" class="w-6 h-6 block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -95,7 +95,7 @@ const {
           {/* <a href="/coaching-and-supervision" class="hover:text-navy-900 py-1 transition">Supervision</a> */}
           {/* <a href="/icf-level-1-or-portfolio-path" class="hover:text-navy-900 py-1 transition">Accreditation</a> */}
           
-          <a href="/faq" class="hover:text-navy-900 py-1 transition">FAQ</a>
+          <a href="/#faq" class="hover:text-navy-900 py-1 transition">FAQ</a>
         </nav>
         <div class="pt-4 border-t border-sand-200">
           <a href="/attend-a-preview" class="block w-full text-center px-5 py-3 bg-navy-900 hover:bg-navy-800 text-sand-50 font-medium text-sm rounded-full transition">
@@ -203,7 +203,7 @@ const {
         </div>
 
         <!-- Copyright & Compliance Sub-Footer -->
-        <div class="pt-8 border-t border-navy-800/80 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-sand-200/60">
+        <div class="pt-8 border-t border-navy-800/80 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-sand-200/80">
           <p>© {new Date().getFullYear()} GPS Professionals Sdn Bhd. All rights reserved.</p>
           <div class="flex space-x-6">
             <a href="/privacy-policy" class="hover:text-sand-50 transition">Privacy Policy</a>

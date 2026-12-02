@@ -12,21 +12,23 @@ const {
 } = Astro.props;
 ---
 
-<section class="relative overflow-hidden py-16 md:py-20 text-sand-50">
+<section data-motion-banner class="relative overflow-hidden py-16 md:py-20 text-sand-50 bg-navy-900">
   
   <!-- 1. Background Video Layer -->
   <video
-    autoplay
+    data-motion-video
     loop
     muted
     playsinline
-    class="absolute inset-0 w-full h-full object-cover z-0"
+    preload="none"
+    aria-hidden="true"
+    class="absolute inset-0 w-full h-full object-cover z-0 opacity-0"
   >
     <source src={videoSrc} type="video/mp4" />
   </video>
 
   <!-- 2. Dark Overlay Layer (Crucial for high text contrast & legibility) -->
-  <div class="absolute inset-0 bg-navy-900/50 backdrop-blur-[2px] z-10"></div>
+  <div class="absolute inset-0 bg-navy-900/85 backdrop-blur-[2px] z-10"></div>
 
   <!-- 3. Foreground Content Layer -->
   <div class="relative z-20 max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -49,4 +51,88 @@ const {
     </div>
 
   </div>
+  <div class="relative z-20 max-w-6xl mx-auto px-6 mt-6 flex justify-end">
+    <button
+      type="button"
+      data-motion-toggle
+      hidden
+      class="inline-flex items-center gap-2 rounded-full border border-sand-200 bg-navy-950 px-4 py-2 text-sm font-medium text-white hover:bg-navy-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+    >
+      Play background motion
+    </button>
+  </div>
 </section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-motion-banner]').forEach((banner) => {
+    const video = banner.querySelector<HTMLVideoElement>('[data-motion-video]');
+    const button = banner.querySelector<HTMLButtonElement>('[data-motion-toggle]');
+
+    if (!video || !button || banner.dataset.motionInitialized === 'true') return;
+
+    banner.dataset.motionInitialized = 'true';
+
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let requestId = 0;
+
+    const updateControl = () => {
+      button.textContent = video.paused
+        ? 'Play background motion'
+        : 'Pause background motion';
+    };
+
+    const stopMotion = () => {
+      requestId++;
+      video.pause();
+      updateControl();
+    };
+
+    const startMotion = async () => {
+      const currentRequest = ++requestId;
+
+      try {
+        await video.play();
+
+        if (currentRequest !== requestId) return;
+
+        video.classList.remove('opacity-0');
+      } catch {
+        if (currentRequest !== requestId) return;
+
+        video.classList.add('opacity-0');
+      }
+
+      updateControl();
+    };
+
+    video.addEventListener('playing', updateControl);
+    video.addEventListener('pause', updateControl);
+
+    video.addEventListener('error', () => {
+      video.classList.add('opacity-0');
+      button.hidden = true;
+    });
+
+    button.addEventListener('click', () => {
+      if (video.paused) {
+        void startMotion();
+      } else {
+        stopMotion();
+      }
+    });
+
+    preference.addEventListener('change', (event) => {
+      if (event.matches) {
+        stopMotion();
+        video.classList.add('opacity-0');
+      }
+    });
+
+    button.hidden = false;
+    updateControl();
+
+    if (!preference.matches) {
+      void startMotion();
+    }
+  });
+</script>

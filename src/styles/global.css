@@ -1,18 +1,91 @@
 @import "tailwindcss";
 
-@theme {
-  --color-navy-900: #0F1E36;
-  --color-navy-800: #162B4D;
-  --color-sand-50: #FDFCFB;
-  --color-sand-100: #F8F7F4;
-  --color-sand-200: #EFECE6;
-  --color-bronze-600: #9E7D47;
-  --color-bronze-700: #856735;
-  --color-charcoal-900: #1F242E;
+/* ==================================================
+   FRANCES' COACHING SCHOOL
+   Emerald & Champagne Design System
+   ================================================== */
 
+:root {
+  /* Approved core brand colours */
+  --fcs-primary: #164C43;
+  --fcs-accent: #98733D;
+  --fcs-background: #F7F5EF;
+  --fcs-text: #263B36;
+  --fcs-secondary: #E2EBE4;
+
+  /* Supporting emerald shades */
+  --fcs-primary-dark: #0D302A;
+  --fcs-primary-hover: #1D5C51;
+  --fcs-primary-light: #2B7063;
+
+  /* Supporting champagne shades */
+  --fcs-accent-dark: #705226;
+  --fcs-accent-hover: #85612F;
+  --fcs-accent-light: #E8C990;
+
+  /* Supporting surfaces */
+  --fcs-card: #FFFFFF;
+  --fcs-border: #CAD9D0;
+  --fcs-control-border: #71877D;
+  --fcs-on-primary: #FFFFFF;
+}
+
+/* ==================================================
+   TAILWIND DESIGN TOKENS
+   ================================================== */
+
+@theme inline {
+  /* Semantic brand tokens */
+  --color-brand-primary: var(--fcs-primary);
+  --color-brand-primary-dark: var(--fcs-primary-dark);
+  --color-brand-primary-hover: var(--fcs-primary-hover);
+  --color-brand-primary-light: var(--fcs-primary-light);
+
+  --color-brand-accent: var(--fcs-accent);
+  --color-brand-accent-dark: var(--fcs-accent-dark);
+  --color-brand-accent-hover: var(--fcs-accent-hover);
+  --color-brand-accent-light: var(--fcs-accent-light);
+
+  /* Semantic surface tokens */
+  --color-surface-base: var(--fcs-background);
+  --color-surface-card: var(--fcs-card);
+  --color-surface-secondary: var(--fcs-secondary);
+  --color-surface-border: var(--fcs-border);
+  --color-surface-control-border: var(--fcs-control-border);
+
+  /* Semantic text tokens */
+  --color-text-primary: var(--fcs-text);
+  --color-text-on-primary: var(--fcs-on-primary);
+
+  /* Legacy compatibility aliases */
+  --color-navy-950: var(--fcs-primary-dark);
+  --color-navy-900: var(--fcs-primary);
+  --color-navy-800: var(--fcs-primary-hover);
+  --color-navy-700: var(--fcs-primary-light);
+
+  --color-sand-50: var(--fcs-card);
+  --color-sand-100: var(--fcs-background);
+  --color-sand-200: var(--fcs-secondary);
+  --color-sand-300: var(--fcs-border);
+
+  --color-bronze-600: var(--fcs-accent);
+  --color-bronze-700: var(--fcs-accent-hover);
+
+  --color-charcoal-900: var(--fcs-text);
+}
+
+/* ==================================================
+   EXISTING TYPOGRAPHY
+   ================================================== */
+
+@theme {
   --font-serif: 'Merriweather', 'Playfair Display', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
 }
+
+/* ==================================================
+   ANIMATED STATEMENT BANNER
+   ================================================== */
 
 @keyframes fluidShift {
   0% {
@@ -29,12 +102,19 @@
 .animate-fluid-gradient {
   background: linear-gradient(
     -45deg,
-    #0f1e36, /* Oxford Navy */
-    #1e1b4b, /* Deep Indigo */
-    #312e81, /* Slate Purple */
-    #9e7d47, /* Warm Bronze */
-    #162b4d  /* Deep Sapphire */
+    var(--fcs-primary-dark),
+    var(--fcs-primary),
+    var(--fcs-primary-light),
+    var(--fcs-accent-dark),
+    var(--fcs-primary-hover)
   );
   background-size: 400% 400%;
   animation: fluidShift 14s ease infinite;
+}
+
+/* Respect accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fluid-gradient {
+    animation: none;
+  }
 }

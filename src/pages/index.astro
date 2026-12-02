@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import FAQ from '../components/FAQ.astro';
 import AnimatedStatement from '../components/AnimatedStatement.astro';
 ---
 
@@ -31,8 +32,8 @@ import AnimatedStatement from '../components/AnimatedStatement.astro';
 
           <!-- Upcoming Cohort Tag -->
           <div class="inline-flex items-center gap-2 mb-4">
-            <span class="w-2 h-2 rounded-full bg-bronze-600 animate-pulse"></span>
-            <span class="text-xs font-bold uppercase tracking-widest text-bronze-600">
+            <span class="w-2 h-2 rounded-full bg-bronze-600 motion-safe:animate-pulse motion-safe:[animation-iteration-count:2]"></span>
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-accent-dark">
               2027 Intakes — January
             </span>
           </div>
@@ -99,7 +100,7 @@ import AnimatedStatement from '../components/AnimatedStatement.astro';
       
       <!-- Section Header -->
       <div class="max-w-3xl mb-12">
-        <span class="text-xs font-bold uppercase tracking-widest text-bronze-600 block mb-2">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-accent-dark block mb-2">
           Audience & Fit
         </span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 leading-tight mb-4">
@@ -236,7 +237,7 @@ import AnimatedStatement from '../components/AnimatedStatement.astro';
       
       <!-- Section Headline & Eyebrow -->
       <div class="max-w-3xl mb-12">
-        <span class="text-xs font-bold uppercase tracking-widest text-bronze-600 block mb-2">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-accent-dark block mb-2">
           Meet Your Instructor
         </span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 leading-tight">
@@ -260,7 +261,7 @@ import AnimatedStatement from '../components/AnimatedStatement.astro';
               Your browser does not support the video tag.
             </video>
           </div>
-          <p class="text-xs text-charcoal-900/60 mt-3 text-center lg:text-left italic">
+          <p class="text-xs text-charcoal-900/80 mt-3 text-center lg:text-left italic">
             Watch Dr. Frances introduce her coaching philosophy, global track record, and the school’s vision.
           </p>
         </div>
@@ -270,7 +271,7 @@ import AnimatedStatement from '../components/AnimatedStatement.astro';
           <h3 class="font-serif text-2xl font-bold text-navy-900 mb-2">
             Dr Frances Penafort
           </h3>
-          <p class="text-xs font-semibold tracking-wider uppercase text-bronze-600 mb-5">
+          <p class="text-xs font-semibold tracking-wider uppercase text-brand-accent-dark mb-5">
             MCC (ICF) · Director of Education
           </p>
 
@@ -285,7 +286,7 @@ import AnimatedStatement from '../components/AnimatedStatement.astro';
           <div>
             <a 
               href="/about-frances" 
-              class="inline-flex items-center gap-2 text-sm font-bold text-navy-900 hover:text-bronze-600 underline underline-offset-4 transition"
+              class="inline-flex items-center gap-2 text-sm font-bold text-navy-900 hover:text-brand-accent-dark underline underline-offset-4 transition"
             >
               <span>Read more about Dr Frances</span>
               <span>&rarr;</span>
@@ -338,7 +339,7 @@ import AnimatedStatement from '../components/AnimatedStatement.astro';
       <!-- Official Brochure Download Card -->
       <div class="p-6 sm:p-8 bg-sand-50 border border-sand-200 rounded-xl shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-bronze-600 block mb-1">Official Programme Overview</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-accent-dark block mb-1">Official Programme Overview</span>
           <h3 class="font-serif text-lg sm:text-xl font-bold text-navy-900 mb-1">
             Download the 2027 ICF Level 1 Brochure
           </h3>
@@ -373,6 +374,8 @@ import AnimatedStatement from '../components/AnimatedStatement.astro';
 
     </div>
   </section>
+
+  <FAQ />
 
   <!-- Block 7: Close -->
   <section class="py-20 max-w-3xl mx-auto px-6 text-center">
@@ -428,7 +431,7 @@ import AnimatedStatement from '../components/AnimatedStatement.astro';
           </div>
 
           <!-- Link label -->
-          <span class="text-[11px] text-charcoal-900/60 mt-2">
+          <span class="text-[11px] text-charcoal-900/80 mt-2">
             Verified School
           </span>
         </div>
@@ -457,7 +460,7 @@ import AnimatedStatement from '../components/AnimatedStatement.astro';
           </div>
 
           <!-- Link label -->
-          <span class="text-[11px] text-charcoal-900/60 group-hover:text-navy-900 transition mt-2">
+          <span class="text-[11px] text-charcoal-900/80 group-hover:text-navy-900 transition mt-2">
             Verify Credential &nearr;
           </span>
         </a>
@@ -486,7 +489,7 @@ import AnimatedStatement from '../components/AnimatedStatement.astro';
           </div>
 
           <!-- Link label -->
-          <span class="text-[11px] text-charcoal-900/60 group-hover:text-navy-900 transition mt-2">
+          <span class="text-[11px] text-charcoal-900/80 group-hover:text-navy-900 transition mt-2">
             Accredited (CSA) &nearr;
           </span>
         </a>

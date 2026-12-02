@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import FAQ from '../components/FAQ.astro';
 ---
 
 <BaseLayout
@@ -10,7 +11,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <section class="bg-navy-900 text-sand-50 py-16 lg:py-24">
       <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
         <div>
-          <p class="text-bronze-600 font-bold uppercase tracking-widest text-xs mb-5">
+          <p class="text-brand-accent-light font-bold uppercase tracking-widest text-xs mb-5">
             Frances' Coaching School | Free Online Preview
           </p>
           <h1 class="font-serif text-4xl lg:text-5xl font-bold leading-tight mb-6">
@@ -30,7 +31,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
 
         <div class="bg-sand-50 text-charcoal-900 rounded-2xl p-8 lg:p-10 shadow-lg">
-          <p class="text-bronze-600 text-xs font-bold uppercase tracking-widest mb-4">
+          <p class="text-brand-accent-dark text-xs font-bold uppercase tracking-widest mb-4">
             Your Coaching Journey Starts Here
           </p>
           <h2 class="font-serif text-2xl lg:text-3xl font-bold text-navy-900 mb-5">
@@ -44,7 +45,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <p><strong>Format:</strong> Live online via Zoom</p>
             <p><strong>Duration:</strong> 60 minutes</p>
             <p><strong>Investment:</strong> Free</p>
-            <p><strong>Next session:</strong> To be announced</p>
+            <p><strong>Next session:</strong> <span id="hero-next-session" aria-live="polite">To be announced</span></p>
           </div>
         </div>
       </div>
@@ -53,7 +54,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <section class="py-16 lg:py-20 bg-sand-50">
       <div class="max-w-6xl mx-auto px-6">
         <div class="max-w-3xl mb-10">
-          <p class="text-bronze-600 text-xs font-bold uppercase tracking-widest mb-3">
+          <p class="text-brand-accent-dark text-xs font-bold uppercase tracking-widest mb-3">
             What You'll Explore
           </p>
           <h2 class="font-serif text-3xl font-bold text-navy-900">
@@ -96,7 +97,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-start">
 
         <div class="lg:pt-8">
-          <p class="text-bronze-600 text-xs font-bold uppercase tracking-widest mb-4">
+          <p class="text-brand-accent-dark text-xs font-bold uppercase tracking-widest mb-4">
             Free Online Coaching Preview
           </p>
 
@@ -165,7 +166,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                   autocomplete="given-name"
                   required
                   maxlength="100"
-                  class="w-full border border-sand-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-navy-900"
+                  class="w-full border border-surface-control-border rounded-lg px-4 py-3 placeholder:text-charcoal-900/80 focus:outline-none focus:ring-2 focus:ring-navy-900"
                   placeholder="First name"
                 />
               </div>
@@ -181,7 +182,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                   autocomplete="family-name"
                   required
                   maxlength="100"
-                  class="w-full border border-sand-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-navy-900"
+                  class="w-full border border-surface-control-border rounded-lg px-4 py-3 placeholder:text-charcoal-900/80 focus:outline-none focus:ring-2 focus:ring-navy-900"
                   placeholder="Last name"
                 />
               </div>
@@ -198,7 +199,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 autocomplete="email"
                 required
                 maxlength="254"
-                class="w-full border border-sand-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-navy-900"
+                class="w-full border border-surface-control-border rounded-lg px-4 py-3 placeholder:text-charcoal-900/80 focus:outline-none focus:ring-2 focus:ring-navy-900"
                 placeholder="you@example.com"
               />
             </div>
@@ -214,7 +215,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 autocomplete="tel"
                 required
                 maxlength="30"
-                class="w-full border border-sand-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-navy-900"
+                class="w-full border border-surface-control-border rounded-lg px-4 py-3 placeholder:text-charcoal-900/80 focus:outline-none focus:ring-2 focus:ring-navy-900"
                 placeholder="+60 12 345 6789"
               />
             </div>
@@ -225,7 +226,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 name="privacy_consent"
                 type="checkbox"
                 required
-                class="mt-1"
+                class="mt-1 accent-navy-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900"
               />
               <label for="privacy_consent" class="text-sm leading-relaxed">
                 I agree to the use of my registration details to
@@ -238,7 +239,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               type="submit"
               id="preview-submit"
               disabled
-              class="w-full bg-navy-900 text-white font-bold py-4 px-6 rounded-full opacity-60 cursor-not-allowed"
+              class="w-full bg-navy-900 text-white font-bold py-4 px-6 rounded-full opacity-60 cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy-900"
             >
               Reserve My FREE Seat
             </button>
@@ -252,13 +253,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
     </section>
 
+    <FAQ />
+
     <section class="py-12 bg-sand-50">
       <div class="max-w-4xl mx-auto px-6 text-center">
         <p class="mb-4 text-charcoal-900">
           Want to learn more about the full coaching certification programme?
         </p>
         <a href="/icf-level-1"
-           class="font-semibold text-navy-900 underline underline-offset-4 hover:text-bronze-600">
+           class="font-semibold text-navy-900 underline underline-offset-4 hover:text-brand-accent-dark">
           Explore ICF Level 1 Coach Certification
         </a>
       </div>
@@ -301,6 +304,33 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       const session = sessions[0];
       selectedPreviewSessionId = session?.session_id || null;
 
+      function renderSession(session) {
+        const date = new Date(
+          session.preview_date + 'T' + session.start_time + ':00+08:00'
+        );
+
+        fields.title.textContent = session.preview_title;
+        fields.date.textContent = new Intl.DateTimeFormat('en-MY', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+          weekday: 'long',
+          timeZone: 'Asia/Kuala_Lumpur'
+        }).format(date);
+
+        fields.time.textContent = new Intl.DateTimeFormat('en-MY', {
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true,
+          timeZone: 'Asia/Kuala_Lumpur'
+        }).format(date) + ' (Malaysia Time)';
+
+        fields.duration.textContent =
+          session.duration_minutes + ' minutes';
+
+        fields.description.textContent = session.description || '';
+      }
+
       const optionsContainer = document.getElementById('preview-session-options');
 
       if (optionsContainer) {
@@ -329,6 +359,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           radio.addEventListener('change', () => {
             if (radio.checked) {
               selectedPreviewSessionId = item.session_id;
+              renderSession(item);
             }
           });
 
@@ -383,31 +414,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         return;
       }
 
-      const date = new Date(
-        session.preview_date + 'T' + session.start_time + ':00+08:00'
-      );
+      renderSession(session);
 
-      fields.title.textContent = session.preview_title;
-      fields.date.textContent = new Intl.DateTimeFormat('en-MY', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-        weekday: 'long',
-        timeZone: 'Asia/Kuala_Lumpur'
-      }).format(date);
+      const heroNextSession =
+        document.getElementById('hero-next-session');
 
-      fields.time.textContent = new Intl.DateTimeFormat('en-MY', {
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: true,
-        timeZone: 'Asia/Kuala_Lumpur'
-      }).format(date) + ' (Malaysia Time)';
-
-      fields.duration.textContent =
-        session.duration_minutes + ' minutes';
-
-      fields.description.textContent = session.description || '';
+      if (heroNextSession) {
+        heroNextSession.textContent =
+          fields.date.textContent + ' at ' +
+          fields.time.textContent;
+      }
     } catch {
+      const heroNextSession =
+        document.getElementById('hero-next-session');
+
+      if (heroNextSession) {
+        heroNextSession.textContent =
+          'Schedule temporarily unavailable';
+      }
       fields.title.textContent = 'Schedule temporarily unavailable';
       fields.date.textContent = 'Please check again later';
       fields.time.textContent = 'To be confirmed';
