@@ -107,7 +107,7 @@ export const faqGroups: FAQGroup[] = [
         answer: [
           {
             type: 'paragraph',
-            text: 'The total programme fee is RM10,900.'
+            text: 'The total programme fee is RM12,900.'
           },
           {
             type: 'paragraph',
@@ -127,11 +127,11 @@ export const faqGroups: FAQGroup[] = [
             type: 'table',
             headers: ['Payment stage', 'Amount'],
             rows: [
-              ['Non-refundable deposit', 'RM1,000'],
-              ['Module 1', 'RM3,300'],
-              ['Module 2', 'RM3,300'],
-              ['Module 3', 'RM3,300'],
-              ['Total', 'RM10,900']
+              ['Non-refundable deposit', 'RM1,500'],
+              ['Module 1', 'RM3,800'],
+              ['Module 2', 'RM3,800'],
+              ['Module 3', 'RM3,800'],
+              ['Total', 'RM12,900']
             ]
           },
           {
